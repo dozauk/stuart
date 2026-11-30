@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Funeral details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, plain, kind. Read once on a phone, answered in under a minute.
+   IDEA: the printed order-of-service card you'd be handed at the door.
+   PICTURE: the day itself: large hanging times, then one calm reply form.
+   COLOUR and TYPE: white and stone, deep ink, one muted heather accent. Newsreader + Source Sans 3.
+   LAYOUT: one narrow column, name, the day, reply, photos, contact. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121518);--card:light-dark(#f4f2ef,#1b1f23);
+  --ink:light-dark(#1d2327,#e9e6e1);--soft:light-dark(#5c646a,#a3a9ae);
+  --line:light-dark(#dedad4,#2c3238);--acc:light-dark(#5b4a6b,#c2b3d4);--accInk:light-dark(#fff,#16121a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,18px)}
+.sample{background:var(--acc);color:var(--accInk);font-size:14px;text-align:center;padding:8px 12px}
+header{padding:clamp(40px,8vw,80px) 0 28px;text-align:center}
+.photo{width:148px;height:148px;border-radius:50%;object-fit:cover;margin:0 auto 22px;display:block;border:4px solid var(--card)}
+[hidden]{display:none!important}
+.kicker{color:var(--soft);font-size:16px;margin:0 0 6px}
+h1{font:500 clamp(36px,8vw,52px)/1.05 Newsreader,Georgia,serif;margin:0;text-wrap:balance}
+.dates{font:400 20px/1.3 Newsreader,Georgia,serif;color:var(--soft);margin:10px 0 0}
+.intro{margin:22px auto 0;max-width:34em;color:var(--soft)}
+h2{font:500 28px/1.15 Newsreader,Georgia,serif;margin:0 0 18px}
+section{padding:32px 0;border-top:1px solid var(--line)}
+.day{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:16px 0}
+.day li+li{border-top:1px dashed var(--line)}
+.time{font:500 24px/1.1 Newsreader,Georgia,serif;color:var(--acc);white-space:nowrap}
+.what{font-weight:600;font-size:18px;margin:0}
+.where{margin:2px 0 0}.addr{color:var(--soft);margin:0}
+.note{color:var(--soft);font-size:15px;margin:6px 0 0}
+.dir{display:inline-block;margin-top:8px;color:var(--acc);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+form{display:grid;gap:18px}
+label,legend{font-weight:600;display:block;margin-bottom:6px}
+.hint{font-weight:400;color:var(--soft);font-size:15px}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.choice:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0}
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:400;margin:0}
+.choice input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.choice:has(input:checked){border-color:var(--acc)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.coming[hidden]{display:none}
+button{font:600 17px/1 "Source Sans 3",system-ui,sans-serif;background:var(--acc);color:var(--accInk);border:0;border-radius:10px;min-height:52px;padding:0 22px;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.msg{border-radius:10px;padding:16px 18px;background:var(--card);border:1px solid var(--line)}
+.msg.err{border-color:#b3261e}
+.thanks h3{font:500 24px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.link{background:none;color:var(--acc);padding:0;min-height:44px;text-decoration:underline}
+.mail{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--acc);color:var(--acc);font-weight:600;text-decoration:none;margin-top:6px}
+.small{font-size:15px;color:var(--soft)}
+footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-align:center}
+@media(max-width:420px){.day li{grid-template-columns:1fr;gap:4px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sample" id="sampleBar" hidden>Sample details. Edit CONFIG at the bottom of this file before sharing.</div>
+
+<div class="wrap">
+  <header>
+    <img class="photo" id="photo" alt="" hidden>
+    <p class="kicker" id="kicker"></p>
+    <h1 id="name"></h1>
+    <p class="dates" id="dates"></p>
+    <p class="intro" id="intro"></p>
+  </header>
+
+  <section aria-labelledby="dayH">
+    <h2 id="dayH"></h2>
+    <ul class="day" id="day"></ul>
+  </section>
+
+  <section aria-labelledby="rsvpH" id="rsvp">
+    <h2 id="rsvpH">Will you be joining us?</h2>
+    <p class="small" id="rsvpBy"></p>
+    <div id="formBox">
+      <form id="form" novalidate>
+        <div>
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <fieldset>
+          <legend>Are you coming?</legend>
+          <div class="choices" id="attendChoices"></div>
+        </fieldset>
+        <div class="coming" id="coming" hidden>
+          <div class="row">
+            <div>
+              <label for="f-adults">Adults</label>
+              <input type="number" id="f-adults" name="adults" min="0" max="30" value="1" inputmode="numeric">
+            </div>
+            <div>
+              <label for="f-children">Children</label>
+              <input type="number" id="f-children" name="children" min="0" max="30" value="0" inputmode="numeric">
+            </div>
+          </div>
+          <div style="margin-top:18px">
+            <label for="f-diet">Allergies or dietary needs <span class="hint">(optional)</span></label>
+            <input type="text" id="f-diet" name="dietary" placeholder="e.g. one vegetarian, one nut allergy">
+          </div>
+        </div>
+        <div>
+          <label for="f-email">Email or phone <span class="hint">(optional, only if plans change)</span></label>
+          <input type="text" id="f-email" name="contact" autocomplete="email">
+        </div>
+        <div>
+          <label for="f-msg">A message for the family <span class="hint">(optional)</span></label>
+          <textarea id="f-msg" name="message"></textarea>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="err" class="msg err" role="alert" hidden></div>
+        <button type="submit" id="send">Send reply</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="photosH" id="photosSec">
+    <h2 id="photosH">Photos and memories</h2>
+    <p id="photosText"></p>
+    <a class="mail" id="photosMail" href="#">Email a photo or memory</a>
+    <p class="small" id="photosAddr"></p>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+{
+/* ============ EDIT THESE DETAILS ============ */
+const CONFIG = {
+  sample: true,                       // set to false once the details are real
+  kicker: "In loving memory of",
+  name: "Stuart Morley",
+  dates: "24 April 1947 – 25 November 2026",
+  photo: "dad.jpg",                          // e.g. "dad.jpg" uploaded next to this file; "" for none
+  intro: "We'd love you to join us as we say goodbye and celebrate Stuart's life. All are welcome.",
+  dayTitle: "Friday 18 December",
+  events: [
+    { time: "11:00", what: "Funeral service", where: "Pembroke Lodge, Richmond Park",
+      address: "Richmond Park, Richmond TW10 5HX",
+      note: "Please arrive by 10:45. Bright colours welcome." },
+    { time: "12:15", what: "Committal", where: "Kent & Sussex Crematorium",
+      address: "Benhall Mill Road, Tunbridge Wells TN2 5JH",
+      note: "Close family only." },
+    { time: "13:00", what: "Celebration: food and drinks", where: "The Beacon",
+      address: "Tea Garden Lane, Tunbridge Wells TN3 9JH",
+      note: "Everyone welcome." }
+  ],
+  rsvpBy: "Please reply by Friday 11 December so we can plan food.",
+  attendOptions: ["Service and wake", "Service only", "Wake only", "Sorry, I can't make it"],
+  // Paste your Google Apps Script web app URL here (see SETUP.md). Leave "" to fall back to email replies.
+  endpoint: "https://script.google.com/macros/s/AKfycbzuKpndq1a4i0mOPkFSe3ZWmwac7Ev7awBQ-f0GggXi6Q8N5uKx9_AbuG2A05hjmGYbLg/exec",
+  familyEmail: "karen.e.morley@gmail.com",
+  photosText: "We're gathering photos and stories of Stuart to share on the day and keep for the family. Please send them by email, any time.",
+  footer: "Questions? Call Karen on xxx or Kate on 07970 731580.",
+  flowers: "Family flowers only, please. Donations to Cancer Research UK if you wish."
+};
+/* ============================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "rsvp-sent-" + CONFIG.name;
+
+// Header
+$("sampleBar").hidden = !CONFIG.sample;
+$("kicker").textContent = CONFIG.kicker;
+$("name").textContent = CONFIG.name;
+$("dates").textContent = CONFIG.dates;
+$("intro").textContent = CONFIG.intro;
+document.title = CONFIG.name + " – funeral details";
+if (CONFIG.photo) { $("photo").src = CONFIG.photo; $("photo").alt = CONFIG.name; $("photo").hidden = false; }
+
+// The day
+$("dayH").textContent = CONFIG.dayTitle;
+$("day").innerHTML = CONFIG.events.map(e => {
+  const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.where + ", " + e.address);
+  return `<li><div class="time">${esc(e.time)}</div><div>
+    <p class="what">${esc(e.what)}</p>
+    <p class="where">${esc(e.where)}</p>
+    <p class="addr">${esc(e.address)}</p>
+    ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
+    <a class="dir" href="${map}" target="_blank" rel="noopener">Directions</a></div></li>`;
+}).join("");
+
+// RSVP
+$("rsvpBy").textContent = CONFIG.rsvpBy;
+const decline = CONFIG.attendOptions[CONFIG.attendOptions.length - 1];
+$("attendChoices").innerHTML = CONFIG.attendOptions.map((o, i) =>
+  `<label class="choice"><input type="radio" name="attending" value="${esc(o)}">${esc(o)}</label>`).join("");
+const form = $("form");
+form.addEventListener("change", () => {
+  const a = form.attending.value;
+  $("coming").hidden = !a || a === decline;
+});
+
+function showThanks(name, attending) {
+  const coming = attending !== decline;
+  $("formBox").innerHTML = `<div class="msg thanks"><h3>Thank you${name ? ", " + esc(name.split(" ")[0]) : ""}.</h3>
+    <p style="margin:0">${coming ? "We've got your reply and look forward to seeing you." : "Thank you for letting us know. You're in our thoughts too."}</p>
+    <button class="link" id="again" type="button">Send another reply</button></div>`;
+  $("again").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch(e){} location.reload(); });
+}
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) showThanks(s.name, s.attending); } catch(e){}
+
+function fail(t) { $("err").textContent = t; $("err").hidden = false; }
+
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  $("err").hidden = true;
+  const d = Object.fromEntries(new FormData(form));
+  if (d.website) return; // bot
+  if (!d.name.trim()) { fail("Please add your name."); $("f-name").focus(); return; }
+  if (!d.attending) { fail("Please let us know if you can come."); return; }
+  if (d.attending === decline) { d.adults = 0; d.children = 0; d.dietary = ""; }
+  d.page = CONFIG.name;
+
+  if (!CONFIG.endpoint) {
+    const body = `Name: ${d.name}\nComing: ${d.attending}\nAdults: ${d.adults}\nChildren: ${d.children}\nDietary: ${d.dietary || "none"}\nContact: ${d.contact || "-"}\n\n${d.message || ""}`;
+    location.href = `mailto:${CONFIG.familyEmail}?subject=${encodeURIComponent("RSVP: " + d.name)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  const btn = $("send"); btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    await fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(d) });
+    try { localStorage.setItem(KEY, JSON.stringify({ name: d.name, attending: d.attending })); } catch(e){}
+    showThanks(d.name, d.attending);
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Send reply";
+    fail("Sorry, that didn't send. Please check your connection and try again, or email " + CONFIG.familyEmail + ".");
+  }
+});
+
+// Photos and footer
+$("photosText").textContent = CONFIG.photosText;
+$("photosMail").href = `mailto:${CONFIG.familyEmail}?subject=${encodeURIComponent("Photos and memories of " + CONFIG.name)}`;
+$("photosAddr").textContent = "Or send to " + CONFIG.familyEmail;
+$("footer").innerHTML = [CONFIG.flowers, CONFIG.footer].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
+}
+</script>
+</body>
+</html>
