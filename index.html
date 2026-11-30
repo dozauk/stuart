@@ -22,9 +22,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,18px)}
-.sample{background:var(--acc);color:var(--accInk);font-size:14px;text-align:center;padding:8px 12px}
 header{padding:clamp(40px,8vw,80px) 0 28px;text-align:center}
-.photo{width:148px;height:148px;border-radius:50%;object-fit:cover;margin:0 auto 22px;display:block;border:4px solid var(--card)}
+.photo{width:min(296px,70vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0 auto 22px;display:block;border:4px solid var(--card)}
 [hidden]{display:none!important}
 .kicker{color:var(--soft);font-size:16px;margin:0 0 6px}
 h1{font:500 clamp(36px,8vw,52px)/1.05 Newsreader,Georgia,serif;margin:0;text-wrap:balance}
@@ -32,10 +31,8 @@ h1{font:500 clamp(36px,8vw,52px)/1.05 Newsreader,Georgia,serif;margin:0;text-wra
 .intro{margin:22px auto 0;max-width:34em;color:var(--soft)}
 h2{font:500 28px/1.15 Newsreader,Georgia,serif;margin:0 0 18px}
 section{padding:32px 0;border-top:1px solid var(--line)}
-.day{list-style:none;margin:0;padding:0}
-.day li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:16px 0}
-.day li+li{border-top:1px dashed var(--line)}
-.time{font:500 24px/1.1 Newsreader,Georgia,serif;color:var(--acc);white-space:nowrap}
+.event{background:var(--card);border-radius:14px;padding:22px}
+.time{font:500 30px/1.1 Newsreader,Georgia,serif;color:var(--acc);white-space:nowrap;margin:0 0 10px}
 .what{font-weight:600;font-size:18px;margin:0}
 .where{margin:2px 0 0}.addr{color:var(--soft);margin:0}
 .note{color:var(--soft);font-size:15px;margin:6px 0 0}
@@ -43,7 +40,7 @@ section{padding:32px 0;border-top:1px solid var(--line)}
 form{display:grid;gap:18px}
 label,legend{font-weight:600;display:block;margin-bottom:6px}
 .hint{font-weight:400;color:var(--soft);font-size:15px}
-input[type=text],input[type=email],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+input[type=text],input[type=email],input[type=number],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
 textarea{min-height:92px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible,.choice:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 fieldset{border:0;padding:0;margin:0}
@@ -52,7 +49,11 @@ fieldset{border:0;padding:0;margin:0}
 .choice input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
 .choice:has(input:checked){border-color:var(--acc)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.coming[hidden]{display:none}
+.two{grid-template-columns:1fr 1fr}
+.stepper{display:flex;gap:8px;max-width:220px}
+.stepper button{width:52px;flex:none;padding:0;font-size:24px}
+.stepper input{text-align:center;font-size:20px!important;font-weight:600;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 button{font:600 17px/1 "Source Sans 3",system-ui,sans-serif;background:var(--acc);color:var(--accInk);border:0;border-radius:10px;min-height:52px;padding:0 22px;cursor:pointer}
 button[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px}
@@ -63,12 +64,10 @@ button[disabled]{opacity:.6;cursor:wait}
 .mail{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--acc);color:var(--acc);font-weight:600;text-decoration:none;margin-top:6px}
 .small{font-size:15px;color:var(--soft)}
 footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-align:center}
-@media(max-width:420px){.day li{grid-template-columns:1fr;gap:4px}.row{grid-template-columns:1fr}}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="sample" id="sampleBar" hidden>Sample details. Edit CONFIG at the bottom of this file before sharing.</div>
-
 <div class="wrap">
   <header>
     <img class="photo" id="photo" alt="" hidden>
@@ -80,7 +79,7 @@ footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);fo
 
   <section aria-labelledby="dayH">
     <h2 id="dayH"></h2>
-    <ul class="day" id="day"></ul>
+    <div class="event" id="event"></div>
   </section>
 
   <section aria-labelledby="rsvpH" id="rsvp">
@@ -94,18 +93,17 @@ footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);fo
         </div>
         <fieldset>
           <legend>Are you coming?</legend>
-          <div class="choices" id="attendChoices"></div>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="attending" value="Yes"> Yes</label>
+            <label class="choice"><input type="radio" name="attending" value="No"> No</label>
+          </div>
         </fieldset>
         <div class="coming" id="coming" hidden>
-          <div class="row">
-            <div>
-              <label for="f-adults">Adults</label>
-              <input type="number" id="f-adults" name="adults" min="0" max="30" value="1" inputmode="numeric">
-            </div>
-            <div>
-              <label for="f-children">Children</label>
-              <input type="number" id="f-children" name="children" min="0" max="30" value="0" inputmode="numeric">
-            </div>
+          <label for="f-party">How many of you, including yourself?</label>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="One fewer">−</button>
+            <input type="number" id="f-party" name="party" min="1" max="20" value="1" inputmode="numeric">
+            <button type="button" id="plus" aria-label="One more">+</button>
           </div>
           <div style="margin-top:18px">
             <label for="f-diet">Allergies or dietary needs <span class="hint">(optional)</span></label>
@@ -113,8 +111,17 @@ footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);fo
           </div>
         </div>
         <div>
-          <label for="f-email">Email or phone <span class="hint">(optional, only if plans change)</span></label>
-          <input type="text" id="f-email" name="contact" autocomplete="email">
+          <p class="small" style="margin:0 0 10px">So we can reach you if plans change (optional):</p>
+          <div class="row">
+            <div>
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" autocomplete="email">
+            </div>
+            <div>
+              <label for="f-phone">Phone</label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+            </div>
+          </div>
         </div>
         <div>
           <label for="f-msg">A message for the family <span class="hint">(optional)</span></label>
@@ -140,27 +147,22 @@ footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);fo
 <script>
 {
 /* ============ EDIT THESE DETAILS ============ */
+
 const CONFIG = {
-  sample: true,                       // set to false once the details are real
   kicker: "In loving memory of",
   name: "Stuart Morley",
   dates: "24 April 1947 – 25 November 2026",
   photo: "dad.jpg",                          // e.g. "dad.jpg" uploaded next to this file; "" for none
   intro: "We'd love you to join us as we say goodbye and celebrate Stuart's life. All are welcome.",
   dayTitle: "Friday 18 December",
-  events: [
-    { time: "11:00", what: "Funeral service", where: "Pembroke Lodge, Richmond Park",
-      address: "Richmond Park, Richmond TW10 5HX",
-      note: "Please arrive by 10:45. Bright colours welcome." },
-    { time: "12:15", what: "Committal", where: "Kent & Sussex Crematorium",
-      address: "Benhall Mill Road, Tunbridge Wells TN2 5JH",
-      note: "Close family only." },
-    { time: "13:00", what: "Celebration: food and drinks", where: "The Beacon",
-      address: "Tea Garden Lane, Tunbridge Wells TN3 9JH",
-      note: "Everyone welcome." }
-  ],
+  event: {
+    start: "11:00", end: "15:00",
+    what: "Service, followed by a celebration of his life with food and drinks",
+    where: "Pembroke Lodge, Richmond Park",
+    address: "Richmond Park, Richmond TW10 5HX",
+    note: "Please arrive by 10:45. Bright colours welcome."
+  },
   rsvpBy: "Please reply by Friday 11 December so we can plan food.",
-  attendOptions: ["Service and wake", "Service only", "Wake only", "Sorry, I can't make it"],
   // Paste your Google Apps Script web app URL here (see SETUP.md). Leave "" to fall back to email replies.
   endpoint: "https://script.google.com/macros/s/AKfycbzuKpndq1a4i0mOPkFSe3ZWmwac7Ev7awBQ-f0GggXi6Q8N5uKx9_AbuG2A05hjmGYbLg/exec",
   familyEmail: "karen.e.morley@gmail.com",
@@ -175,7 +177,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const KEY = "rsvp-sent-" + CONFIG.name;
 
 // Header
-$("sampleBar").hidden = !CONFIG.sample;
 $("kicker").textContent = CONFIG.kicker;
 $("name").textContent = CONFIG.name;
 $("dates").textContent = CONFIG.dates;
@@ -185,22 +186,26 @@ if (CONFIG.photo) { $("photo").src = CONFIG.photo; $("photo").alt = CONFIG.name;
 
 // The day
 $("dayH").textContent = CONFIG.dayTitle;
-$("day").innerHTML = CONFIG.events.map(e => {
+{
+  const e = CONFIG.event;
   const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.where + ", " + e.address);
-  return `<li><div class="time">${esc(e.time)}</div><div>
+  $("event").innerHTML = `<p class="time">${esc(e.start)}${e.end ? " – " + esc(e.end) : ""}</p>
     <p class="what">${esc(e.what)}</p>
     <p class="where">${esc(e.where)}</p>
     <p class="addr">${esc(e.address)}</p>
     ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
-    <a class="dir" href="${map}" target="_blank" rel="noopener">Directions</a></div></li>`;
-}).join("");
+    <a class="dir" href="${map}" target="_blank" rel="noopener">Directions</a>`;
+}
 
 // RSVP
 $("rsvpBy").textContent = CONFIG.rsvpBy;
-const decline = CONFIG.attendOptions[CONFIG.attendOptions.length - 1];
-$("attendChoices").innerHTML = CONFIG.attendOptions.map((o, i) =>
-  `<label class="choice"><input type="radio" name="attending" value="${esc(o)}">${esc(o)}</label>`).join("");
+const decline = "No";
 const form = $("form");
+const party = $("f-party");
+const clampParty = v => Math.max(1, Math.min(20, parseInt(v, 10) || 1));
+$("minus").addEventListener("click", () => { party.value = clampParty(+party.value - 1); });
+$("plus").addEventListener("click", () => { party.value = clampParty(+party.value + 1); });
+party.addEventListener("blur", () => { party.value = clampParty(party.value); });
 form.addEventListener("change", () => {
   const a = form.attending.value;
   $("coming").hidden = !a || a === decline;
@@ -224,11 +229,11 @@ form.addEventListener("submit", async ev => {
   if (d.website) return; // bot
   if (!d.name.trim()) { fail("Please add your name."); $("f-name").focus(); return; }
   if (!d.attending) { fail("Please let us know if you can come."); return; }
-  if (d.attending === decline) { d.adults = 0; d.children = 0; d.dietary = ""; }
+  if (d.attending === decline) { d.party = 0; d.dietary = ""; } else d.party = clampParty(d.party);
   d.page = CONFIG.name;
 
   if (!CONFIG.endpoint) {
-    const body = `Name: ${d.name}\nComing: ${d.attending}\nAdults: ${d.adults}\nChildren: ${d.children}\nDietary: ${d.dietary || "none"}\nContact: ${d.contact || "-"}\n\n${d.message || ""}`;
+    const body = `Name: ${d.name}\nComing: ${d.attending}\nParty size: ${d.party}\nDietary: ${d.dietary || "none"}\nEmail: ${d.email || "-"}\nPhone: ${d.phone || "-"}\n\n${d.message || ""}`;
     location.href = `mailto:${CONFIG.familyEmail}?subject=${encodeURIComponent("RSVP: " + d.name)}&body=${encodeURIComponent(body)}`;
     return;
   }
