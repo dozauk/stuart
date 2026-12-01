@@ -23,7 +23,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,18px)}
 header{padding:clamp(40px,8vw,80px) 0 28px;text-align:center}
-.photo{width:min(296px,70vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0 auto 22px;display:block;border:4px solid var(--card)}
+/* Photo is a cropped background so we can zoom in on Stuart's face (right side of dad.jpg).
+   background-size zooms; background-position moves the focus (x% y%). */
+.photo{width:min(380px,84vw);aspect-ratio:1;border-radius:50%;margin:0 auto 22px;display:block;border:4px solid var(--card);background-repeat:no-repeat;background-size:240% auto;background-position:94% 28%}
+.photo[hidden]{display:none}
 [hidden]{display:none!important}
 .kicker{color:var(--soft);font-size:16px;margin:0 0 6px}
 h1{font:500 clamp(36px,8vw,52px)/1.05 Newsreader,Georgia,serif;margin:0;text-wrap:balance}
@@ -31,12 +34,13 @@ h1{font:500 clamp(36px,8vw,52px)/1.05 Newsreader,Georgia,serif;margin:0;text-wra
 .intro{margin:22px auto 0;max-width:34em;color:var(--soft)}
 h2{font:500 28px/1.15 Newsreader,Georgia,serif;margin:0 0 18px}
 section{padding:32px 0;border-top:1px solid var(--line)}
-.event{background:var(--card);border-radius:14px;padding:22px}
-.time{font:500 30px/1.1 Newsreader,Georgia,serif;color:var(--acc);white-space:nowrap;margin:0 0 10px}
-.what{font-weight:600;font-size:18px;margin:0}
-.where{margin:2px 0 0}.addr{color:var(--soft);margin:0}
-.note{color:var(--soft);font-size:15px;margin:6px 0 0}
-.dir{display:inline-block;margin-top:8px;color:var(--acc);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.event{background:var(--card);border-radius:14px;padding:24px}
+.time{font:500 clamp(24px,6vw,30px)/1.2 Newsreader,Georgia,serif;color:var(--acc);margin:0;text-wrap:balance}
+.place{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.where{font-weight:600;font-size:18px;margin:0}.addr{color:var(--soft);margin:2px 0 0}
+.arrive{font-weight:600;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.note{color:var(--soft);font-size:16px;line-height:1.55;margin:6px 0 0}
+.dir{display:inline-block;margin-top:10px;color:var(--acc);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 form{display:grid;gap:18px}
 label,legend{font-weight:600;display:block;margin-bottom:6px}
 .hint{font-weight:400;color:var(--soft);font-size:15px}
@@ -70,7 +74,7 @@ footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);fo
 <body>
 <div class="wrap">
   <header>
-    <img class="photo" id="photo" alt="" hidden>
+    <div class="photo" id="photo" role="img" aria-label="" hidden></div>
     <p class="kicker" id="kicker"></p>
     <h1 id="name"></h1>
     <p class="dates" id="dates"></p>
@@ -156,11 +160,11 @@ const CONFIG = {
   intro: "We'd love you to join us as we say goodbye to Stuart and celebrate his life.",
   dayTitle: "Friday 18 December",
   event: {
-    start: "14:00", end: "18:00",
-    what: "2pm service, followed by a reception",
+    when: "2pm, followed by a reception",
     where: "Pembroke Lodge, Richmond Park",
     address: "Richmond Park, Richmond TW10 5HX",
-    note: "Please arrive by 1:50pm. We’d like this to be an informal event, so please wear whatever you feel comfortable in. Colourful clothes are welcome. There is a large, free car park at Pembroke Lodge but please allow time to find a space."
+    arrive: "Please arrive by 1:50pm.",
+    note: "We’d like this to be an informal event, so please wear whatever you feel comfortable in. Colourful clothes are welcome. There is a large, free car park at Pembroke Lodge but please allow time to find a space."
   },
   rsvpBy: "Please reply by Friday 11 December so we can plan food.",
   // Paste your Google Apps Script web app URL here (see SETUP.md). Leave "" to fall back to email replies.
@@ -182,19 +186,19 @@ $("name").textContent = CONFIG.name;
 $("dates").textContent = CONFIG.dates;
 $("intro").textContent = CONFIG.intro;
 document.title = CONFIG.name + " – funeral details";
-if (CONFIG.photo) { $("photo").src = CONFIG.photo; $("photo").alt = CONFIG.name; $("photo").hidden = false; }
+if (CONFIG.photo) { $("photo").style.backgroundImage = `url("${CONFIG.photo}")`; $("photo").setAttribute("aria-label", CONFIG.name); $("photo").hidden = false; }
 
 // The day
 $("dayH").textContent = CONFIG.dayTitle;
 {
   const e = CONFIG.event;
   const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.where + ", " + e.address);
-  $("event").innerHTML = `<p class="time">${esc(e.start)}${e.end ? " – " + esc(e.end) : ""}</p>
-    <p class="what">${esc(e.what)}</p>
-    <p class="where">${esc(e.where)}</p>
+  $("event").innerHTML = `<p class="time">${esc(e.when)}</p>
+    <div class="place"><p class="where">${esc(e.where)}</p>
     <p class="addr">${esc(e.address)}</p>
-    ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
-    <a class="dir" href="${map}" target="_blank" rel="noopener">Directions</a>`;
+    <a class="dir" href="${map}" target="_blank" rel="noopener">Directions</a></div>
+    ${e.arrive ? `<p class="arrive">${esc(e.arrive)}</p>` : ""}
+    ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}`;
 }
 
 // RSVP
