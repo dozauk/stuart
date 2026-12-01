@@ -39,7 +39,7 @@ section{padding:32px 0;border-top:1px solid var(--line)}
 .place{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
 .where{font-weight:600;font-size:18px;margin:0}.addr{color:var(--soft);margin:2px 0 0}
 .arrive{font-weight:600;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
-.note{color:var(--soft);font-size:16px;line-height:1.55;margin:6px 0 0}
+.note{color:var(--soft);font-size:16px;line-height:1.55;margin:6px 0 0}.note+.note{margin-top:12px}
 .dir{display:inline-block;margin-top:10px;color:var(--acc);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 form{display:grid;gap:18px}
 label,legend{font-weight:600;display:block;margin-bottom:6px}
@@ -164,7 +164,7 @@ const CONFIG = {
     where: "Pembroke Lodge, Richmond Park",
     address: "Richmond Park, Richmond TW10 5HX",
     arrive: "Please arrive by 1:50pm.",
-    note: "We’d like this to be an informal event, so please wear whatever you feel comfortable in. Colourful clothes are welcome. There is a large, free car park at Pembroke Lodge but please allow time to find a space."
+    note: "We’d like this to be an informal event, so please wear whatever you feel comfortable in. Colourful clothes are welcome.\n\nThere is a large, free car park at Pembroke Lodge but please allow time to find a space."
   },
   rsvpBy: "Please reply by Thursday 10 December so we can plan food.",
   // Paste your Google Apps Script web app URL here (see SETUP.md). Leave "" to fall back to email replies.
@@ -198,7 +198,7 @@ $("dayH").textContent = CONFIG.dayTitle;
     <p class="addr">${esc(e.address)}</p>
     <a class="dir" href="${map}" target="_blank" rel="noopener">Directions</a></div>
     ${e.arrive ? `<p class="arrive">${esc(e.arrive)}</p>` : ""}
-    ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}`;
+    ${e.note ? e.note.split(/\n\s*\n/).map(p => `<p class="note">${esc(p)}</p>`).join("") : ""}`;
 }
 
 // RSVP
