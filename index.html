@@ -35,6 +35,7 @@ h1{font:500 clamp(36px,8vw,52px)/1.05 Newsreader,Georgia,serif;margin:0;text-wra
 h2{font:500 28px/1.15 Newsreader,Georgia,serif;margin:0 0 18px}
 section{padding:32px 0;border-top:1px solid var(--line)}
 .event{background:var(--card);border-radius:14px;padding:24px}
+.event p{white-space:pre-line}
 .time{font:500 clamp(24px,6vw,30px)/1.2 Newsreader,Georgia,serif;color:var(--acc);margin:0;text-wrap:balance}
 .place{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
 .where{font-weight:600;font-size:18px;margin:0}.addr{color:var(--soft);margin:2px 0 0}
@@ -158,11 +159,11 @@ const CONFIG = {
   dates: "24 April 1947 – 25 November 2026",
   photo: "dad.jpg",                          // e.g. "dad.jpg" uploaded next to this file; "" for none
   intro: "We'd love you to join us as we say goodbye to Stuart and celebrate his life.",
-  dayTitle: "Friday 18 December",
+  dayTitle: "2pm, Friday 18 December",
   event: {
-    when: "2pm, followed by a reception",
-    where: "Pembroke Lodge, Richmond Park",
-    address: "Richmond Park, Richmond TW10 5HX",
+    when: "Funeral service followed by a reception",
+    where: "Pembroke Lodge",
+    address: "Richmond Park\nRichmond\nTW10 5HX",
     arrive: "Please arrive by 1:50pm.",
     note: "We’d like this to be an informal event, so please wear whatever you feel comfortable in. Colourful clothes are welcome.\n\nThere is a large, free car park at Pembroke Lodge but please allow time to find a space."
   },
@@ -192,7 +193,7 @@ if (CONFIG.photo) { $("photo").style.backgroundImage = `url("${CONFIG.photo}")`;
 $("dayH").textContent = CONFIG.dayTitle;
 {
   const e = CONFIG.event;
-  const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.where + ", " + e.address);
+  const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((e.where + ", " + e.address).replace(/\s*\n\s*/g, ", "));
   $("event").innerHTML = `<p class="time">${esc(e.when)}</p>
     <div class="place"><p class="where">${esc(e.where)}</p>
     <p class="addr">${esc(e.address)}</p>
